@@ -40,9 +40,33 @@ const [chatMessages,setChatMessages]=useState([]),[chatText,setChatText]=useStat
   </div>
   <div className="chat-messages">
     {chatMessages.map(m=><div key={m.id} className="panel">
-      <p>{m.message}</p>
-      <small>{new Date(m.created_at).toLocaleString()}</small>
-    </div>)}
+  {editingChatId===m.id ? <>
+    <input
+      value={chatText}
+      onChange={e=>setChatText(e.target.value)}
+    />
+    <button className="primary" onClick={async()=>{
+      const{error}=await supabase.from('management_chat_messages').update({message:chatText.trim()}).eq('id',m.id);
+      if(error){setNotice(error.message);return}
+      setChatMessages(v=>v.map(x=>x.id===m.id?{...x,message:chatText.trim()}:x));
+      setEditingChatId(null);
+      setChatText('');
+    }}>Save</button>
+    <button onClick={()=>{setEditingChatId(null);setChatText('')}}>Cancel</button>
+  </> : <>
+    <p>{m.message}</p>
+    <small>{new Date(m.created_at).toLocaleString()}</small>
+    {m.sender_id===session?.user?.id&&<>
+      <button onClick={()=>{setEditingChatId(m.id);setChatText(m.message)}}>Edit</button>
+      <button className="delete" onClick={async()=>{
+        if(!window.confirm('Delete this message?'))return;
+        const{error}=await supabase.from('management_chat_messages').delete().eq('id',m.id);
+        if(error){setNotice(error.message);return}
+        setChatMessages(v=>v.filter(x=>x.id!==m.id));
+      }}>Delete</button>
+    </>}
+  </>}
+</div>)}
     {!chatMessages.length&&<div className="empty">No messages loaded yet. Select Load messages.</div>}
   </div>
   <form className="inline-form" onSubmit={async e=>{e.preventDefault();if(!chatText.trim()||!session?.user?.id)return;const{data,error}=await supabase.from('management_chat_messages').insert({sender_id:session.user.id,message:chatText.trim()}).select().single();if(error){setNotice(error.message);return}setChatMessages(v=>[...v,data]);setChatText('')}}>
