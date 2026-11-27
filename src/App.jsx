@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
-import {LayoutDashboard,Users,CalendarDays,Music2,BookOpen,ClipboardCheck,HeartHandshake,StickyNote,Settings,Plus,Search,LogOut,Menu,X,Cloud,Download,CheckCircle2,Clock3,Mic2} from 'lucide-react';
+import {LayoutDashboard,Users,CalendarDays,Music2,BookOpen,ClipboardCheck,HeartHandshake,StickyNote,Settings,Plus,Search,LogOut,Menu,X,Cloud,Download,CheckCircle2,Clock3,Mic2,MessageCircle} from 'lucide-react';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase=url&&key?createClient(url,key):null;
 const nav=[['Overview',LayoutDashboard],['Members',Users],['Management Chat',MessageCircle],['Attendance',ClipboardCheck],['Repertoire',Music2],['Hymns',BookOpen],['Events',CalendarDays],['Follow-up',HeartHandshake],['Notes',StickyNote]];
