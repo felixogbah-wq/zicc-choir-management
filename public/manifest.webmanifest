@@ -1,10 +1,13 @@
+
 {
+  "id": "/",
   "name": "ZICC Choir",
   "short_name": "ZICC Choir",
   "description": "ZICC Choir Management",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#071b55",
   "theme_color": "#071b55",
   "icons": [
