@@ -1,0 +1,9 @@
+{
+  "name": "ZICC Choir Management",
+  "short_name": "ZICC Choir",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#102a24",
+  "icons": []
+}
