@@ -7,7 +7,7 @@ const nav=[['Overview',LayoutDashboard],['Members',Users],['Management Chat',Mes
 const today=()=>new Date().toISOString().slice(0,10);
 export default function App(){
  const [section,setSection]=useState('Overview'),[mobile,setMobile]=useState(false),[session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false); 
-const [chatMessages,setChatMessages]=useState([]),[chatText,setChatText]=useState('');
+const [chatMessages,setChatMessages]=useState([]),[chatText,setChatText]=useState(''),[editingChatId,setEditingChatId]=useState(null);
  const [members,setMembers]=useState([]),[songs,setSongs]=useState([]),[hymns,setHymns]=useState([]),[events,setEvents]=useState([]),[followups,setFollowups]=useState([]),[notes,setNotes]=useState([]),[attendance,setAttendance]=useState([]),[date,setDate]=useState(today()),[search,setSearch]=useState('');
  const [memberName,setMemberName]=useState(''),[memberSection,setMemberSection]=useState('Soprano'),[songName,setSongName]=useState(''),[hymnName,setHymnName]=useState(''),[eventName,setEventName]=useState(''),[eventWhen,setEventWhen]=useState(''),[eventPlace,setEventPlace]=useState(''),[followMember,setFollowMember]=useState(''),[followReason,setFollowReason]=useState(''),[noteText,setNoteText]=useState('');
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
