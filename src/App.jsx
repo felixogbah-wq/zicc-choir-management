@@ -16,6 +16,25 @@ const [chatMessages,setChatMessages]=useState([]),[chatText,setChatText]=useStat
  async function add(table,row,setter){if(!supabase){setNotice('Connect your Supabase project to enable cloud saving.');return}const{data,error}=await supabase.from(table).insert(row).select().single();if(error){setNotice(error.message);return}setter(v=>[data,...v]);setNotice('Saved to the shared cloud workspace.')}
  async function remove(table,id,setter){const{error}=await supabase.from(table).delete().eq('id',id);if(error){setNotice(error.message);return}setter(v=>v.filter(x=>x.id!==id))}
  async function signIn(e){e.preventDefault();if(!supabase){setNotice('Cloud connection is not configured yet. Follow SETUP.md to connect Supabase.');return}const{error}=await supabase.auth.signInWithPassword({email,password});setNotice(error?error.message:'Welcome back.')}
+ async function signUp(e){
+  e.preventDefault();
+  if(!supabase){
+    setNotice('Cloud connection is not configured.');
+    return;
+  }
+  if(!fullName.trim()){
+    setNotice('Please enter your full name.');
+    return;
+  }
+  setLoading(true);
+  const {error}=await supabase.auth.signUp({
+    email,
+    password,
+    options:{data:{full_name:fullName.trim()}}
+  });
+  setLoading(false);
+  setNotice(error?error.message:'Registration submitted. Please check your email if confirmation is required.');
+}
  async function signOut(){await supabase?.auth.signOut();setSession(null)}
  const checked=attendance.filter(a=>a.service_date===date),checkedIds=new Set(checked.map(a=>a.member_id));
  const filtered=members.filter(m=>(m.name||'').toLowerCase().includes(search.toLowerCase()));
